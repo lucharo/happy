@@ -465,6 +465,11 @@ const SessionItem = React.memo(({ session, selected, isFirst, isLast, isSingle }
                 renderRightActions={renderRightActions}
                 overshootRight={false}
                 enabled={!deletingSession}
+                onSwipeableOpen={(direction) => {
+                    if (direction === 'right') {
+                        handleDelete();
+                    }
+                }}
             >
                 {itemContent}
             </Swipeable>

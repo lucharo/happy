@@ -488,6 +488,11 @@ const CompactSessionRow = React.memo(({ session, selected, showBorder }: { sessi
             renderRightActions={renderRightActions}
             overshootRight={false}
             enabled={!archivingSession}
+            onSwipeableOpen={(direction) => {
+                if (direction === 'right') {
+                    handleArchive();
+                }
+            }}
         >
             {itemContent}
         </Swipeable>
